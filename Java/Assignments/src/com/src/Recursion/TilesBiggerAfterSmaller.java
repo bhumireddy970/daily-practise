@@ -38,11 +38,35 @@ public class TilesBiggerAfterSmaller {
         return  true;
     }
 
+    public static long countWays2(int n) {
+        if (n <= 0) return 0;
+        long[] base = {0, 1, 1, 1, 3, 4, 5, 7};
+        if (n <= 7) return base[n];
+
+        long[] dp = new long[n + 1];
+        System.arraycopy(base, 1, dp, 1, 7);
+        for (int i = 8; i <= n; i++) {
+            dp[i] = dp[i - 1] + dp[i - 4] + dp[i - 7];
+        }
+
+        return dp[n];
+    }
+
     public static void main(String[] args) {
         System.out.println("Length 3 -> " + countWays(3));
         System.out.println("Length 4 -> " + countWays(4));
         System.out.println("Length 6 -> " + countWays(6));
-        System.out.println("Length 8 -> " + countWays(9));
+        System.out.println("Length 9 -> " + countWays(9));
+        System.out.println("Length 10 -> " + countWays(10));
+        System.out.println("Length 11-> " + countWays(11));
+        System.out.println("Length 12-> " + countWays(12));
+        System.out.println();
+        System.out.println("Length 4 -> " + countWays2(4));
+        System.out.println("Length 6 -> " + countWays2(6));
+        System.out.println("Length 9 -> " + countWays2(9));
+        System.out.println("Length 10 -> " + countWays2(10));
+        System.out.println("Length 11-> " + countWays2(11));
+        System.out.println("Length 12-> " + countWays2(12));
 
     }
 }
